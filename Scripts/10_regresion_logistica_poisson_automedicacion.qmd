@@ -1,0 +1,301 @@
+---
+title: "Regresión Logística y Regresión de Poisson: automedicación en estudiantes universitarios"
+author: "[Mauricio Rodrigo Carrillo Aybar]"
+format: html
+editor: visual
+---
+
+# Cargar e instalar paquetes
+
+```{r}
+library(tidyverse)
+library(here)
+library(rio)
+library(gtsummary)
+library(car)
+```
+
+## Cargando los datos
+
+```{r}
+automed <- import(here("data", "automedicacion_estudiantes.csv"))
+```
+
+## Sobre los datos para este trabajo
+
+El dataset *automed* incluye información de 200 estudiantes universitarios de pregrado. Contiene datos sobre si se automedicaron en los últimos 6 meses, además de edad, sexo, carrera, seguro de salud, medicamento utilizado, duración del uso y prácticas de riesgo, entre otras variables.
+
+**Importante:** la base es **simulada** con fines académicos. Los resultados sirven para documentar y practicar el método, pero no representan a ninguna población real.
+
+Antes de empezar, creo la variable `carrera_salud` (Sí si el estudiante pertenece a Medicina Humana, Enfermería, Odontología o Nutrición; No en las demás carreras).
+
+```{r}
+automed <- automed |> 
+  mutate(
+    carrera_salud = if_else(carrera %in% c("Medicina Humana", "Enfermería", 
+                                           "Odontología", "Nutrición"), "Sí", "No")
+  )
+```
+
+## Importante, antes de iniciar
+
+La estimación de asociación entre variables en este trabajo es un análisis univariado o no ajustado. En un estudio formal, tesis o artículo científico se necesitan procedimientos adicionales, incluyendo la evaluación del ajuste del modelo y el análisis multivariado o ajustado, que dejo como siguiente paso.
+
+# 1 Regresión logística binaria
+
+La regresión logística modela un desenlace dicotómico en función de uno o más predictores. En mi trabajo me pregunté:
+
+- ¿Existe relación entre automedicarse (sí vs. no) y estudiar una carrera de ciencias de la salud?
+
+- ¿Existe relación entre automedicarse y la edad o el sexo del estudiante?
+
+Al igual que en la regresión lineal, la regresión logística permite probar la hipótesis nula (no hay asociación), estimar la magnitud de la asociación mediante el Odds Ratio (OR) y calcular su intervalo de confianza al 95%.
+
+## 1.1 Aspectos básicos para la interpretación de la regresión logística
+
+**¿Qué son los odds (posibilidades)?** Si *p* es la probabilidad de que ocurra un evento, los odds son el cociente p/(1−p). Aplicado a mis datos: 189 de 200 estudiantes se automedicaron (p = 0.945), por lo que sus odds de automedicarse son 0.945/0.055 ≈ 17. Se lee como "17 a 1": por cada estudiante que no se automedicó, hay 17 que sí lo hicieron.
+
+**¿Qué es un Odds Ratio (OR)?** Compara los odds de que ocurra un evento entre dos grupos. En mis datos, entre los estudiantes de otras carreras 100 de 110 se automedicaron (odds = 100/10 = 10), y entre los de ciencias de la salud 89 de 90 (odds = 89/1 = 89). Entonces:
+
+$$
+OR = \frac{89/1}{100/10} = \frac{89}{10} = 8.9
+$$
+
+Un OR mayor que 1 implica asociación positiva con el desenlace, menor que 1 asociación negativa, y un OR de 1 implica ausencia de asociación.
+
+## 1.2 El problema en este ejercicio
+
+El desenlace de interés es la variable `se_automedico_ultimos_6_meses`. Evaluaré su relación con la carrera de ciencias de la salud, que considero el predictor principal, y luego con la edad y el sexo.
+
+**Una advertencia sobre estos datos:** casi todos los estudiantes se automedicaron (94.5%) y entre los de ciencias de la salud solo 1 de 90 no lo hizo. Esta celda casi vacía hará que la estimación del OR sea muy imprecisa, como veremos en el intervalo de confianza.
+
+## 1.3 Estimando OR usando regresión logística para un predictor categórico
+
+Convierto las variables a factor y establezco las categorías de referencia: "No" para `carrera_salud` (para comparar estudiantes de salud frente a los demás) y "No" para el desenlace, de modo que "Sí" (automedicarse) sea el evento. Para el sexo, la referencia es "Masculino".
+
+```{r}
+automed_1 <- automed |> 
+  mutate(carrera_salud = relevel(as.factor(carrera_salud), ref = "No"),
+         automedicacion = relevel(as.factor(se_automedico_ultimos_6_meses), ref = "No"),
+         sexo = relevel(as.factor(sexo), ref = "Masculino"))
+```
+
+Uso la función `glm()` con el argumento family = binomial para ajustar la regresión logística, y `summary()` para ver los resultados.
+
+```{r}
+regre_log <- glm(automedicacion ~ carrera_salud,
+                 family = binomial, 
+                 data = automed_1)
+
+summary(regre_log)
+```
+
+El coeficiente de regresión para *carrera_saludSí* (2.186) representa el logaritmo del OR de automedicarse, comparando estudiantes de ciencias de la salud con los de otras carreras. El intercepto (2.303) es el logaritmo de los odds en el grupo de referencia, que corresponde a log(10).
+
+Para obtener el OR exponencio el coeficiente con `exp()`:
+
+```{r}
+exp(coef(regre_log)[-1]) # [-1] elimina la primera fila, al intercepto.
+```
+
+Calculo el intervalo de confianza al 95% con `confint()` y lo exponencio:
+
+```{r}
+exp(confint(regre_log))[-1, , drop=F]
+```
+
+El predictor tiene solo dos niveles, por lo que el valor p de la tabla de coeficientes (0.039) prueba directamente la asociación con el desenlace.
+
+## 1.4 Interpretando los resultados
+
+Los estudiantes de ciencias de la salud tienen significativamente mayores odds de automedicarse que los de otras carreras (OR = 8.90; IC 95% ≈ 1.66, 164.9; p = 0.039). Dicho de otra forma, sus odds son aproximadamente 8.9 veces los de los demás estudiantes (790% más).
+
+Sin embargo, el intervalo de confianza es extremadamente amplio: va desde un aumento modesto (1.7 veces) hasta uno enorme (más de 100 veces). Esto se debe a la celda con un solo caso. Mi lectura es que existe una asociación positiva, pero **no puedo cuantificar su magnitud con precisión**. En términos de porcentajes, se automedicó el 98.9% de los estudiantes de salud frente al 90.9% de los demás.
+
+## 1.5 Estimando OR usando regresión logística para un predictor numérico
+
+La siguiente pregunta es: ¿cuál es la asociación entre automedicarse y la edad?
+
+```{r}
+regre_log_1 <- glm(automedicacion ~ edad, family = binomial, data = automed_1)
+
+summary(regre_log_1)$coef
+```
+
+El coeficiente de la edad (-0.0019) indica cuánto cambia el logaritmo de los odds del desenlace por cada año de edad. Convertido a OR:
+
+```{r}
+exp(coef(regre_log_1)[-1])
+```
+
+Y su intervalo de confianza al 95%:
+
+```{r}
+exp(confint(regre_log_1)[-1,])
+```
+
+## 1.6 Interpretando el resultado
+
+La edad no está asociada con automedicarse (OR = 1.00; IC 95% = 0.79, 1.11; p = 0.988). El OR es prácticamente 1: por cada año adicional de edad, los odds de automedicarse cambian en menos de 0.2%, lo cual es irrelevante. Como el intervalo incluye el 1, no hay evidencia de asociación.
+
+## 1.7 Cómo reportar los resultados de una regresión logística para un reporte científico
+
+Uso `tbl_uvregression()` para producir la tabla con los resultados no ajustados de las tres variables.
+
+```{r}
+theme_gtsummary_language(language = "es")
+```
+
+```{r}
+tabla_reg_logi <- automed_1 |>
+  tbl_uvregression(
+    include = c(edad, sexo, carrera_salud),
+    y = automedicacion,
+    method = glm,
+    method.args = list(family = binomial),
+    exponentiate = TRUE,
+    conf.int = TRUE,
+    hide_n = TRUE,
+    add_estimate_to_reference_rows = FALSE,
+    pvalue_fun = ~ style_pvalue(.x, digits = 3),
+    estimate_fun = ~ style_number(.x, digits = 2),
+    label = list(
+      edad ~ "Edad (años)",
+      sexo ~ "Sexo",
+      carrera_salud ~ "Carrera de ciencias de la salud"
+    )
+  ) |>
+  bold_labels() |>
+  bold_p(t = 0.05) |>
+  modify_header(estimate = "**OR no ajustado**", p.value = "**Valor P**")
+```
+
+Imprimo la tabla
+
+```{r}
+tabla_reg_logi
+```
+
+A partir de la tabla, interpreto lo siguiente:
+
+- **Edad:** OR = 1.00 (IC 95%: 0.79, 1.11; p = 0.988). No hay asociación con automedicarse.
+- **Sexo (femenino vs. masculino):** OR = 0.26 (IC 95%: 0.04, 1.04; p = 0.091). Las mujeres tienden a tener menores odds de automedicarse (91.9% vs. 97.8% en hombres), pero la asociación no es estadísticamente significativa y el intervalo es muy amplio.
+- **Carrera de ciencias de la salud (sí vs. no):** OR = 8.90 (IC 95%: 1.66, 164.9; p = 0.039). Es la única asociación significativa, aunque muy imprecisa.
+
+# 2 Regresión de Poisson
+
+La regresión de Poisson es un modelo para datos de conteo y de tasas. Al exponenciar los coeficientes se obtiene la razón de tasas (rate ratio, RR), también llamada razón de tasas de incidencia (IRR).
+
+En mi base, la variable `duracion_uso_dias` (número de días que el estudiante usó el medicamento en su última automedicación) es un conteo, por lo que puedo modelarla con esta regresión. Quise evaluar si el número de días de uso se relaciona con el sexo, la carrera de salud y la edad.
+
+## 2.1 Sobre los datos para esta práctica
+
+Trabajo con los 189 estudiantes que se automedicaron, que son quienes tienen registrada la duración del uso. Las variables son:
+
+- `sexo`: sexo del estudiante (Masculino, Femenino).
+- `carrera_salud`: pertenece a una carrera de ciencias de la salud (No, Sí).
+- `edad`: edad en años (numérica).
+- `duracion_uso_dias`: días de uso del medicamento (conteo; toma los valores 1, 2, 3, 5 y 7).
+
+```{r}
+automed_uso <- automed_1 |> 
+  filter(se_automedico_ultimos_6_meses == "Sí")
+```
+
+Antes de modelar reviso una condición clave de Poisson: la media y la varianza del conteo deberían ser parecidas.
+
+```{r}
+mean(automed_uso$duracion_uso_dias)
+var(automed_uso$duracion_uso_dias)
+```
+
+La media es 2.27 y la varianza 2.42, razón de 1.07, por lo que no hay sobredispersión importante y el modelo de Poisson es razonable. Una limitación es que, como todos los estudiantes de esta submuestra usaron el medicamento al menos un día, el conteo nunca vale cero; aun así, uso Poisson como aproximación.
+
+## 2.2 El problema en este ejercicio
+
+Usando regresión de Poisson evalúo la relación entre el número de días de uso del medicamento (`duracion_uso_dias`) y tres factores: sexo, carrera de salud y edad.
+
+## 2.3 Ajustamos modelos de regresión de Poisson
+
+Ajusto un modelo para cada predictor con `glm()` y reviso los resultados con `summary()`.
+
+Para la variable sexo
+
+```{r}
+reg_poisson1 = glm(duracion_uso_dias ~ sexo, data = automed_uso, family = "poisson")
+summary(reg_poisson1)
+```
+
+Para la variable carrera_salud
+
+```{r}
+reg_poisson2 = glm(duracion_uso_dias ~ carrera_salud, data = automed_uso, family = "poisson")
+summary(reg_poisson2)
+```
+
+Para la variable edad
+
+```{r}
+reg_poisson3 = glm(duracion_uso_dias ~ edad, data = automed_uso, family = "poisson")
+summary(reg_poisson3)
+```
+
+En la sección Coefficients, el valor p del sexo es 0.883, el de la carrera de salud es 0.440 y el de la edad es 0.270. **Ninguna de las tres variables está significativamente relacionada** con el número de días de uso (todas con p \> 0.05). (El intercepto sí sale significativo, pero solo indica que la tasa base es distinta de cero y no es de interés.)
+
+También verifico la sobredispersión comparando la deviancia residual con sus grados de libertad; un valor cercano a 1 indica que el modelo de Poisson es adecuado:
+
+```{r}
+deviance(reg_poisson1) / df.residual(reg_poisson1)
+```
+
+El cociente es 0.92, menor que 1, lo que confirma que no hay sobredispersión.
+
+## 2.4 Cómo interpretar y reportar los resultados de una regresión de Poisson
+
+Genero una tabla con los resultados y exponencio los coeficientes para obtener la razón de tasas de incidencia (IRR).
+
+```{r}
+tabla_reg_poisson <- automed_uso |>
+  tbl_uvregression(
+    include = c(sexo, carrera_salud, edad),
+    y = duracion_uso_dias,
+    method = glm,
+    method.args = list(family = poisson),
+    exponentiate = TRUE,
+    conf.int = TRUE,
+    hide_n = TRUE,
+    add_estimate_to_reference_rows = FALSE,
+    pvalue_fun = ~ style_pvalue(.x, digits = 3),
+    estimate_fun = ~ style_number(.x, digits = 2),
+    label = list(
+      sexo ~ "Sexo",
+      carrera_salud ~ "Carrera de ciencias de la salud",
+      edad ~ "Edad (años)"
+    )
+  ) |>
+  bold_labels() |>
+  bold_p(t = 0.05) |>
+  modify_header(estimate = "**IRR no ajustado**", p.value = "**Valor P**")
+```
+
+Imprimo la tabla
+
+```{r}
+tabla_reg_poisson
+```
+
+Basándome en la tabla, interpreto los resultados de la siguiente manera:
+
+- Ser de sexo femenino no se asocia con una duración de uso distinta: IRR = 0.99 (IC 95%: 0.82, 1.19; p = 0.883). El promedio de días de uso es prácticamente igual en mujeres (2.25) y hombres (2.29).
+
+- Pertenecer a una carrera de ciencias de la salud tampoco se asocia con la duración: IRR = 1.08 (IC 95%: 0.89, 1.30; p = 0.440). Los estudiantes de salud usan en promedio 2.36 días y los demás 2.19, diferencia que no se distingue del azar.
+
+- Un año más de edad se asocia con una reducción de 2% en la tasa de días de uso, pero no es significativa: IRR = 0.98 (IC 95%: 0.94, 1.02; p = 0.270).
+
+En los tres casos el intervalo de confianza incluye el 1, por lo que no tengo evidencia de que estos factores influyan en cuántos días se usa el medicamento. A diferencia de la regresión logística, aquí no hay hallazgos significativos.
+
+# Conclusiones del análisis
+
+- **Regresión logística:** estudiar una carrera de ciencias de la salud se asoció con mayores odds de automedicarse (OR = 8.90; IC 95%: 1.66, 164.9; p = 0.039), pero la estimación es muy imprecisa porque casi todos los estudiantes de salud se automedicaron. La edad (p = 0.988) y el sexo (p = 0.091) no mostraron asociación significativa.
+- **Regresión de Poisson:** ni el sexo, ni la carrera de salud, ni la edad se asociaron con los días de uso del medicamento (todos los IRR cercanos a 1 y con p \> 0.05).
+- Todos los análisis son univariados (no ajustados) y provienen de datos simulados, por lo que no son generalizables. El siguiente paso es un modelo multivariado que ajuste simultáneamente por las variables y la evaluación de su ajuste.

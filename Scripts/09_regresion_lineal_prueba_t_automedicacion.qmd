@@ -1,0 +1,383 @@
+---
+title: "Regresión Lineal Simple, prueba t de Student y ANOVA: automedicación en estudiantes universitarios"
+author: "Mauricio Rodrigo Carrillo Aybar"
+format: html
+editor: visual
+---
+
+# Cargar e instalar paquetes
+
+```{r}
+#| eval: false
+install.packages("car") # Para la prueba de Levene
+```
+
+```{r}
+library(tidyverse)
+library(here)
+library(rio)
+library(gtsummary)
+library(car)
+```
+
+# Cargando los datos
+
+```{r}
+automed <- import(here("data", "automedicacion_estudiantes.csv"))
+```
+
+# Sobre los datos para este trabajo
+
+El dataset `automed` contiene 200 estudiantes universitarios de pregrado (17 a 28 años). Incluye datos demográficos (sexo, edad, carrera, ciclo, seguro de salud), si se automedicaron en los últimos 6 meses, la frecuencia con la que lo hacen, el medicamento utilizado y algunas prácticas de riesgo (lectura del prospecto, efectos adversos y consulta médica posterior).
+
+**Importante:** la base es **simulada** con fines académicos. Los resultados que presento sirven para practicar y documentar el método, pero no representan a ninguna población real.
+
+Para los análisis que siguen necesito dos variables derivadas:
+
+- `carrera_salud`: "Sí" si el estudiante pertenece a Medicina Humana, Enfermería, Odontología o Nutrición; "No" en las demás carreras.
+- `puntaje_frecuencia`: convierto la frecuencia de automedicación (que es ordinal) en un puntaje de 0 a 4 (0 = Nunca, 1 = Rara vez, 2 = A veces, 3 = Frecuentemente, 4 = Muy frecuente).
+
+```{r}
+automed <- automed |> 
+  mutate(
+    carrera_salud = if_else(carrera %in% c("Medicina Humana", "Enfermería", 
+                                           "Odontología", "Nutrición"), "Sí", "No"),
+    puntaje_frecuencia = case_when(
+      frecuencia_automedicacion == "Nunca" ~ 0,
+      frecuencia_automedicacion == "Rara vez (1-2 veces/año)" ~ 1,
+      frecuencia_automedicacion == "A veces (1 vez cada 2-3 meses)" ~ 2,
+      frecuencia_automedicacion == "Frecuentemente (1 vez/mes)" ~ 3,
+      frecuencia_automedicacion == "Muy frecuente (semanal)" ~ 4
+    )
+  )
+```
+
+Para la regresión lineal trabajo solo con los estudiantes que sí se automedicaron (n = 189), porque son los únicos que tienen registrada la duración del uso.
+
+```{r}
+automed_uso <- automed |> 
+  filter(se_automedico_ultimos_6_meses == "Sí")
+```
+
+# 1 Regresión lineal simple
+
+En este trabajo me pregunté si existe una asociación entre la **edad** del estudiante (predictor X) y los **días de uso** del medicamento en su última automedicación (desenlace Y). Mi hipótesis de partida era que los estudiantes de mayor edad, quizá más acostumbrados a manejar sus síntomas, podrían usar los medicamentos por más tiempo.
+
+## 1.1 El problema en este ejercicio
+
+El desenlace *Y* es la variable `duracion_uso_dias`. Veamos la distribución y el promedio en un histograma.
+
+```{r}
+automed_uso |>  
+  ggplot(aes(x = duracion_uso_dias)) +
+  geom_histogram(
+    color = "white",
+    binwidth = 1
+    ) + 
+  labs(y = "Frecuencia", 
+       x = "Duración del uso (días)") +
+  geom_vline(xintercept = mean(automed_uso$duracion_uso_dias, na.rm = TRUE),
+             color = "darkred", size = 1.5)
+```
+
+En estos datos, el promedio de duración del uso es:
+
+```{r}
+mean(automed_uso$duracion_uso_dias, na.rm = TRUE)
+```
+
+El promedio es de 2.27 días. El histograma muestra que la mayoría de estudiantes usa el medicamento 1 o 2 días y que unos pocos llegan a 5 o 7 días; es decir, hay variación entre individuos y la distribución es asimétrica hacia la derecha. Como la variable solo toma valores enteros (1, 2, 3, 5 y 7), la regresión lineal debe interpretarse como una aproximación. En el documento 10 vuelvo a esta variable como conteo con regresión de Poisson.
+
+## 1.2 Notación en el método de regresión lineal simple
+
+El método encuentra la línea que mejor describe la relación lineal entre los días de uso y la edad:
+
+```{r}
+plot(duracion_uso_dias ~ edad, data = automed_uso,
+     col = "gray",
+     ylab = "Duración del uso (días)",
+     xlab = "Edad (años)",
+     las = 1,
+     pch = 20, 
+     font.lab = 2, font.axis = 2) 
+
+# La función lm() ajusta el modelo de regresión lineal
+abline(lm(duracion_uso_dias ~ edad, data = automed_uso), lwd = 2, col = "darkred")
+```
+
+El modelo que planteo es: $$
+Y = \beta_0 + \beta_1 X + \epsilon
+$$
+
+donde Y son los días de uso, X es la edad, β₀ es el intercepto, β₁ es la pendiente y ε es el error, es decir, la variabilidad que el modelo no explica.
+
+Aplicado a mi problema:
+
+- El intercepto (β₀) es el promedio esperado de días de uso cuando la edad es cero. Como no existen estudiantes de 0 años, este valor no tiene interpretación práctica, pero es necesario matemáticamente para definir la recta.
+- La pendiente (β₁) es el cambio promedio en los días de uso por cada año adicional de edad.
+- El error (ε) recoge la variación individual que la edad no explica.
+
+## 1.3 Ajustando el modelo de regresión lineal simple
+
+```{r}
+modelo_automed = lm(duracion_uso_dias ~ edad, data = automed_uso)
+```
+
+```{r}
+summary(modelo_automed)
+```
+
+## 1.4 Interpretando los resultados
+
+La sección Coefficients del resultado:
+
+```{r}
+summary(modelo_automed)$coef
+```
+
+muestra el intercepto (β₀) y el coeficiente de la edad (β₁). El modelo ajustado tiene un intercepto de 3.298 y una pendiente de -0.0501. La pendiente indica que, en promedio, por cada año adicional de edad los días de uso disminuyen en 0.05 días, es decir, la tendencia es ligeramente negativa, contraria a mi hipótesis.
+
+Sin embargo, el valor p de la pendiente es 0.286, mayor que 0.05. No puedo rechazar la hipótesis nula de que la pendiente es cero; es decir, **no encuentro evidencia de asociación lineal entre la edad y los días de uso**. Esto es coherente con el intervalo de confianza de la pendiente, que incluye el cero:
+
+```{r}
+confint(modelo_automed)
+```
+
+El IC 95% de la pendiente va de -0.142 a 0.042 días por año.
+
+El R-cuadrado es 0.0061 (R² ajustado = 0.0008): la edad explica apenas el 0.6% de la variación de los días de uso, es decir, prácticamente nada. Esto significa que la edad no sirve para predecir cuántos días se usa el medicamento en esta base.
+
+## 1.5 ¿Cómo reportar los resultados del ajuste del modelo de regresión lineal simple?
+
+> "(...) empleamos un modelo de regresión lineal para evaluar la asociación entre la duración del uso del medicamento (días) y la edad usando datos de 189 estudiantes universitarios que se automedicaron. La edad explicó el 0.61% de la variación en la duración del uso (R² = 0.0061). No se encontró una asociación estadísticamente significativa entre la duración del uso y la edad (B = -0.050; IC 95%: -0.142, 0.042; p = 0.286). En promedio, por cada año adicional de edad, los estudiantes usaron el medicamento 0.05 días menos, diferencia que no se distingue del azar."
+
+También presento los resultados en una tabla.
+
+```{r}
+theme_gtsummary_language("es")
+
+tabla_reporte <- modelo_automed |> 
+  tbl_regression(intercept = T,
+                 estimate_fun = function(x) style_sigfig(x, digits = 4),
+                 pvalue_fun   = function(x) style_pvalue(x, digits = 3),
+                 label        = list(edad ~ "Edad (años)")) |>
+  modify_caption("Regresión de la duración del uso del medicamento (días) en función de la edad")
+
+tabla_reporte
+```
+
+**Exportamos la tabla**
+
+```{r}
+tabla_reporte |> 
+  as_flex_table()  |> 
+  flextable::save_as_docx(path = "tabla_reporte.docx")
+```
+
+# 2 Prueba t de Student para muestras independientes
+
+Mi pregunta central de investigación es si los estudiantes de ciencias de la salud se automedican con mayor frecuencia que los de otras carreras. Para responderla comparo el **puntaje de frecuencia de automedicación** (0 a 4) entre dos grupos independientes: estudiantes de carreras de salud y de otras carreras.
+
+## 2.1 ¿Cuándo usar la prueba t de Student para muestras independientes?
+
+- Cuando los dos grupos provienen de una distribución normal. Aquí podemos usar la prueba de Shapiro-Wilk.
+
+- Cuando las varianzas de los dos grupos son iguales. Esto puede evaluarse con la prueba F.
+
+Las hipótesis son:
+
+- Hipótesis nula (H₀): no hay diferencia entre las medias de los dos grupos. $$
+  H_0: \mu_1 = \mu_2
+  $$
+- Hipótesis alternativa (H₁): hay una diferencia entre las medias de los dos grupos. $$
+  H_1: \mu_1 \neq \mu_2
+  $$
+
+## 2.2 Resumen y visualización
+
+Resumen
+
+```{r}
+group_by(automed, carrera_salud) |> 
+  summarise(
+    count = n(),
+    mean = mean(puntaje_frecuencia, na.rm = TRUE),
+    sd = sd(puntaje_frecuencia, na.rm = TRUE)
+  )
+```
+
+Los estudiantes de otras carreras (n = 110) tienen un puntaje promedio de 2.23 (DE = 1.19), mientras que los de ciencias de la salud (n = 90) tienen 2.59 (DE = 1.04). Es decir, los estudiantes de salud se ubican en promedio en una categoría de mayor frecuencia.
+
+Visualización
+
+```{r}
+automed |>  
+  filter(!is.na(carrera_salud) & !is.na(puntaje_frecuencia))  |> 
+  ggplot(aes(y = puntaje_frecuencia, x = carrera_salud)) +
+  geom_boxplot() +
+  labs(y = "Puntaje de frecuencia de automedicación (0-4)", 
+       x = "Estudia una carrera de ciencias de la salud")
+```
+
+## 2.3 Pruebas preliminares para evaluar los supuestos de la prueba t de Student
+
+Supuesto 1: los datos deben provenir de una distribución normal. Uso la prueba de Shapiro-Wilk en cada grupo.
+
+```{r}
+automed |> 
+  filter(carrera_salud == "Sí") |> 
+  summarise(shapiro = list(shapiro.test(puntaje_frecuencia))) |> 
+  pull(shapiro)
+```
+
+```{r}
+automed |> 
+  filter(carrera_salud == "No") |> 
+  summarise(shapiro = list(shapiro.test(puntaje_frecuencia))) |> 
+  pull(shapiro)
+```
+
+En ambos grupos el valor p de Shapiro-Wilk es menor que 0.001 (W = 0.88 en salud y W = 0.91 en otras carreras), por lo que **se rechaza la normalidad**. Esto era esperable porque el puntaje es una variable discreta con solo cinco valores. Con grupos de 90 y 110 estudiantes, la prueba t es razonablemente robusta a esta desviación gracias al teorema del límite central, pero por prudencia también ejecuto una prueba no paramétrica más abajo.
+
+Supuesto 2: las varianzas de los dos grupos son iguales. Uso la prueba F, implementada en `var.test()`.
+
+```{r}
+var.test(puntaje_frecuencia ~ carrera_salud, data = automed)
+```
+
+El valor p de la prueba F es 0.191, mayor que el nivel de significancia α = 0.05. Concluyo que no hay una diferencia significativa entre las varianzas de los dos grupos, por lo que puedo usar la prueba t clásica que asume igualdad de varianzas.
+
+## 2.4 Realizamos la prueba t para nuestros datos
+
+```{r}
+t.test(puntaje_frecuencia ~ carrera_salud, data = automed, var.equal = TRUE)
+```
+
+**Interpretando los resultados**
+
+El valor p de la prueba es 0.0244, menor que α = 0.05. Por lo tanto, concluyo que el puntaje promedio de frecuencia de automedicación es significativamente distinto entre ambos grupos. La diferencia de medias (otras carreras menos salud) es de -0.36 puntos, con IC 95% de -0.68 a -0.05: los estudiantes de ciencias de la salud se automedican con más frecuencia, aunque la diferencia es de apenas un tercio de categoría y el intervalo es amplio, así que la magnitud real del efecto es incierta.
+
+Como no se cumple la normalidad, confirmo el resultado con la prueba no paramétrica de Mann-Whitney (Wilcoxon de suma de rangos):
+
+```{r}
+wilcox.test(puntaje_frecuencia ~ carrera_salud, data = automed)
+```
+
+El valor p es aproximadamente 0.036 (R avisará que no puede calcular el valor p exacto por la presencia de empates). La conclusión es la misma, lo que le da más solidez al hallazgo.
+
+# 3 Análisis de Varianza (ANOVA)
+
+El ANOVA de una vía extiende la prueba t cuando se comparan las medias de más de dos grupos. En este ejercicio evalúo si el puntaje de frecuencia de automedicación es distinto según el **tipo de seguro de salud** (EsSalud, SIS, privado o ninguno). Mi idea era que quienes no tienen seguro podrían automedicarse más por no tener acceso a consulta.
+
+## 3.1 ¿Cuándo usar el ANOVA de una vía?
+
+- Las observaciones se obtienen de forma independiente y aleatoria de la población definida por los niveles del factor.
+
+- Los datos de cada nivel del factor se distribuyen normalmente.
+
+- Las poblaciones normales tienen una varianza común (se puede verificar con la prueba de Levene).
+
+- Hipótesis nula (H₀): no hay diferencia entre las medias de los grupos.
+
+## 3.2 Resumen y visualización
+
+Resumen
+
+```{r}
+group_by(automed, seguro_salud) |> 
+  summarise(
+    count = n(),
+    mean = mean(puntaje_frecuencia, na.rm = TRUE),
+    sd = sd(puntaje_frecuencia, na.rm = TRUE),
+    min = min(puntaje_frecuencia, na.rm = TRUE),
+    max = max(puntaje_frecuencia, na.rm = TRUE)
+  )
+```
+
+Los promedios son similares entre grupos: 2.38 en EsSalud (n = 72), 2.66 en quienes no tienen seguro (n = 32), 2.23 en seguro privado (n = 43) y 2.38 en SIS (n = 53). El grupo sin seguro es el que tiene el promedio más alto, pero también es el más pequeño.
+
+Visualización
+
+```{r}
+automed |>  
+  filter(!is.na(seguro_salud) & !is.na(puntaje_frecuencia))  |> 
+  ggplot(aes(y = puntaje_frecuencia, x = seguro_salud)) +
+  geom_boxplot() +
+  labs(y = "Puntaje de frecuencia de automedicación (0-4)", x = "Tipo de seguro de salud")
+```
+
+## 3.3 Pruebas preliminares para evaluar los supuestos del ANOVA
+
+```{r}
+automed <- automed |>
+    mutate(seguro_salud = as.factor(seguro_salud))
+```
+
+Supuesto 1: normalidad en cada grupo (Shapiro-Wilk).
+
+```{r}
+automed |> 
+  filter(seguro_salud == "EsSalud") |> 
+  summarise(shapiro = list(shapiro.test(puntaje_frecuencia))) |> 
+  pull(shapiro)
+```
+
+```{r}
+automed |> 
+  filter(seguro_salud == "SIS") |> 
+  summarise(shapiro = list(shapiro.test(puntaje_frecuencia))) |> 
+  pull(shapiro)
+```
+
+```{r}
+automed |> 
+  filter(seguro_salud == "Privado") |> 
+  summarise(shapiro = list(shapiro.test(puntaje_frecuencia))) |> 
+  pull(shapiro)
+```
+
+```{r}
+automed |> 
+  filter(seguro_salud == "Ninguno") |> 
+  summarise(shapiro = list(shapiro.test(puntaje_frecuencia))) |> 
+  pull(shapiro)
+```
+
+Igual que en la prueba t, la normalidad se rechaza en los cuatro grupos (todos con p \< 0.01), por tratarse de un puntaje discreto. Lo dejo explícito como limitación del análisis.
+
+Supuesto 2: homogeneidad de varianzas con la prueba de Levene.
+
+```{r}
+leveneTest(puntaje_frecuencia ~ seguro_salud, data = automed)
+```
+
+El valor p de la prueba de Levene es 0.556 (F = 0.70), mayor que α = 0.05. No hay evidencia de que las varianzas sean distintas entre los cuatro grupos, así que el supuesto de varianzas iguales se cumple.
+
+## 3.4 Realizamos la prueba de ANOVA de una vía para nuestros datos
+
+```{r}
+res_anova = aov(puntaje_frecuencia ~ seguro_salud, data = automed)
+```
+
+```{r}
+summary(res_anova)
+```
+
+**Interpretando los resultados**
+
+El estadístico F es 0.87 (3 y 196 grados de libertad) y el valor p es 0.458, mayor que 0.05. Concluyo que **no existen diferencias significativas** en la frecuencia de automedicación según el tipo de seguro de salud. La variación entre grupos (media cuadrática 1.12) es similar a la variación dentro de los grupos (1.29), así que el seguro explica muy poco del puntaje.
+
+Como no hubo diferencia significativa, no sería necesaria una prueba de comparaciones por pares. Aun así, la dejo documentada, porque cuando el ANOVA sí es significativo la prueba de Tukey HSD permite saber entre qué grupos está la diferencia:
+
+```{r}
+TukeyHSD(res_anova)
+```
+
+Todos los valores p ajustados son mayores que 0.38. La diferencia más grande es entre quienes no tienen seguro y quienes tienen seguro privado (0.42 puntos), pero tampoco es significativa.
+
+# Conclusiones del análisis
+
+- **Regresión lineal:** la edad no se asoció con los días de uso del medicamento (B = -0.050; p = 0.286; R² = 0.006).
+- **Prueba t:** los estudiantes de ciencias de la salud tuvieron un puntaje de frecuencia de automedicación significativamente mayor que los de otras carreras (diferencia = 0.36 puntos; p = 0.024), resultado que confirma la prueba de Mann-Whitney (p ≈ 0.036).
+- **ANOVA:** no hubo diferencias según el tipo de seguro de salud (F = 0.87; p = 0.458).
+- Todos estos resultados provienen de datos simulados y no son generalizables; mi objetivo fue documentar y practicar el procedimiento.
