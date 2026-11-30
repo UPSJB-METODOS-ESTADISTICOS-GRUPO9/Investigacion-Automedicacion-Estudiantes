@@ -1,0 +1,201 @@
+﻿id_estudiante,sexo,edad,carrera,ciclo_academico,vivienda,seguro_salud,se_automedico_ultimos_6_meses,frecuencia_automedicacion,sintoma_principal,medicamento_utilizado,grupo_farmacologico,motivo_automedicacion,fuente_recomendacion,duracion_uso_dias,presento_efectos_adversos,lee_prospecto,consulto_medico_despues
+1,Femenino,17,Enfermería,4,Solo/a o con compañeros,EsSalud,Sí,A veces (1 vez cada 2-3 meses),Dolor muscular,Diclofenaco,AINE,Información de internet/redes,Recomendación de amigos,2,No,No,Sí
+2,Masculino,20,Odontología,1,Solo/a o con compañeros,Privado,Sí,Frecuentemente (1 vez/mes),Dolor de cabeza,Paracetamol,Analgésico/antipirético,Lejanía del centro de salud,Receta anterior,5,No,No,No
+3,Femenino,19,Ingeniería de Sistemas,5,Con familia,Ninguno,Sí,Frecuentemente (1 vez/mes),Dolor muscular,Diclofenaco,AINE,Lejanía del centro de salud,Farmacia/botica,2,No,No,No
+4,Femenino,23,Nutrición,10,Solo/a o con compañeros,EsSalud,Sí,Frecuentemente (1 vez/mes),Diarrea,Sales de rehidratación,Rehidratante,Información de internet/redes,Botiquín del hogar,3,No,No,No
+5,Masculino,17,Arquitectura,7,Con familia,EsSalud,Sí,Rara vez (1-2 veces/año),Dolor de garganta,Amoxicilina,Antibiótico,Información de internet/redes,Botiquín del hogar,3,Sí,No,Sí
+6,Femenino,20,Ingeniería de Sistemas,9,Solo/a o con compañeros,EsSalud,Sí,A veces (1 vez cada 2-3 meses),Diarrea,Loperamida,Antidiarreico,Recomendación de familiar/amigo,Internet/redes sociales,1,No,No,No
+7,Masculino,23,Derecho,5,Solo/a o con compañeros,EsSalud,Sí,Frecuentemente (1 vez/mes),Alergia,Cetirizina,Antihistamínico,Síntoma leve,Internet/redes sociales,1,Sí,Sí,No
+8,Masculino,19,Nutrición,5,Con familia,Ninguno,Sí,Muy frecuente (semanal),Alergia,Clorfenamina,Antihistamínico,Recomendación de familiar/amigo,Receta anterior,1,No,No,Sí
+9,Masculino,23,Nutrición,2,Con familia,SIS,Sí,Rara vez (1-2 veces/año),Dolor de cabeza,Ibuprofeno,AINE,Recomendación de familiar/amigo,Botiquín del hogar,2,No,Sí,No
+10,Masculino,22,Odontología,3,Con familia,EsSalud,Sí,Rara vez (1-2 veces/año),Dolor muscular,Ibuprofeno,AINE,Recomendación de familiar/amigo,Farmacia/botica,2,Sí,No,No
+11,Femenino,17,Nutrición,4,Con familia,Ninguno,Sí,A veces (1 vez cada 2-3 meses),Dolor de garganta,Ibuprofeno,AINE,Lejanía del centro de salud,Botiquín del hogar,5,Sí,Sí,No
+12,Masculino,23,Odontología,6,Solo/a o con compañeros,EsSalud,Sí,Frecuentemente (1 vez/mes),Dolor muscular,Naproxeno,AINE,Costo de la consulta,Botiquín del hogar,1,No,No,Sí
+13,Masculino,20,Psicología,1,Con familia,Ninguno,No,Nunca,,,,,,,,,
+14,Masculino,20,Derecho,8,Solo/a o con compañeros,Ninguno,Sí,Rara vez (1-2 veces/año),Insomnio/estrés,Melatonina,Suplemento,Costo de la consulta,Farmacia/botica,3,No,Sí,No
+15,Femenino,20,Ingeniería de Sistemas,8,Con familia,Privado,Sí,A veces (1 vez cada 2-3 meses),Alergia,Loratadina,Antihistamínico,Información de internet/redes,Farmacia/botica,2,No,Sí,Sí
+16,Femenino,23,Medicina Humana,2,Solo/a o con compañeros,EsSalud,Sí,A veces (1 vez cada 2-3 meses),Tos,Jarabe para la tos,Antitusivo,Síntoma leve,Farmacia/botica,1,No,No,No
+17,Femenino,20,Arquitectura,4,Con familia,EsSalud,Sí,Frecuentemente (1 vez/mes),Resfriado/gripe,Paracetamol,Analgésico/antipirético,Recomendación de familiar/amigo,Farmacia/botica,2,No,Sí,No
+18,Masculino,17,Enfermería,9,Con familia,EsSalud,Sí,Rara vez (1-2 veces/año),Acidez/gastritis,Omeprazol,Antiácido/IBP,Recomendación de familiar/amigo,Farmacia/botica,2,Sí,No,No
+19,Femenino,21,Enfermería,2,Solo/a o con compañeros,EsSalud,Sí,Muy frecuente (semanal),Acidez/gastritis,Omeprazol,Antiácido/IBP,Información de internet/redes,Botiquín del hogar,2,No,No,No
+20,Femenino,21,Odontología,7,Solo/a o con compañeros,Ninguno,Sí,Frecuentemente (1 vez/mes),Insomnio/estrés,Infusiones/valeriana,Natural/herbal,Recomendación de familiar/amigo,Farmacia/botica,5,No,No,No
+21,Femenino,20,Enfermería,5,Solo/a o con compañeros,EsSalud,Sí,Muy frecuente (semanal),Insomnio/estrés,Clonazepam,Ansiolítico/sedante,Experiencia previa,Botiquín del hogar,3,No,No,Sí
+22,Femenino,18,Administración,10,Con familia,Privado,No,Nunca,,,,,,,,,
+23,Femenino,19,Derecho,7,Solo/a o con compañeros,Privado,Sí,Rara vez (1-2 veces/año),Dolor de cabeza,Ibuprofeno,AINE,Recomendación del farmacéutico,Internet/redes sociales,3,No,Sí,No
+24,Femenino,23,Administración,3,Solo/a o con compañeros,EsSalud,Sí,Frecuentemente (1 vez/mes),Insomnio/estrés,Melatonina,Suplemento,Recomendación de familiar/amigo,Farmacia/botica,2,No,Sí,No
+25,Masculino,21,Derecho,9,Solo/a o con compañeros,Ninguno,Sí,Muy frecuente (semanal),Diarrea,Sales de rehidratación,Rehidratante,Lejanía del centro de salud,Receta anterior,1,No,Sí,Sí
+26,Femenino,21,Odontología,9,Solo/a o con compañeros,Ninguno,Sí,Frecuentemente (1 vez/mes),Dolor de estómago,Buscapina,Antiespasmódico,Recomendación del farmacéutico,Farmacia/botica,5,Sí,No,No
+27,Masculino,22,Enfermería,5,Con familia,Privado,Sí,Rara vez (1-2 veces/año),Dolor de garganta,Pastillas para la garganta,Local,Síntoma leve,Botiquín del hogar,3,No,Sí,Sí
+28,Femenino,17,Nutrición,9,Solo/a o con compañeros,Privado,Sí,Muy frecuente (semanal),Dolor de garganta,Ibuprofeno,AINE,Recomendación del farmacéutico,Farmacia/botica,1,No,No,No
+29,Femenino,20,Administración,3,Solo/a o con compañeros,SIS,Sí,Frecuentemente (1 vez/mes),Dolor de cabeza,Ibuprofeno,AINE,Información de internet/redes,Receta anterior,1,No,No,No
+30,Femenino,24,Nutrición,1,Con familia,EsSalud,Sí,Rara vez (1-2 veces/año),Dolor de garganta,Ibuprofeno,AINE,Síntoma leve,Internet/redes sociales,1,No,No,No
+31,Femenino,22,Enfermería,2,Con familia,EsSalud,Sí,Frecuentemente (1 vez/mes),Acidez/gastritis,Omeprazol,Antiácido/IBP,Información de internet/redes,Farmacia/botica,2,No,No,No
+32,Masculino,22,Enfermería,2,Solo/a o con compañeros,SIS,Sí,Frecuentemente (1 vez/mes),Dolor de estómago,Buscapina,Antiespasmódico,Experiencia previa,Farmacia/botica,2,No,Sí,No
+33,Masculino,18,Derecho,8,Con familia,Privado,Sí,A veces (1 vez cada 2-3 meses),Acidez/gastritis,Omeprazol,Antiácido/IBP,Recomendación del farmacéutico,Farmacia/botica,2,No,No,No
+34,Femenino,21,Enfermería,6,Con familia,Ninguno,Sí,A veces (1 vez cada 2-3 meses),Insomnio/estrés,Infusiones/valeriana,Natural/herbal,Experiencia previa,Farmacia/botica,1,No,Sí,No
+35,Masculino,18,Administración,7,Con familia,Privado,Sí,Muy frecuente (semanal),Tos,Ambroxol,Mucolítico,Experiencia previa,Farmacia/botica,2,No,Sí,Sí
+36,Femenino,22,Ingeniería de Sistemas,3,Con familia,EsSalud,Sí,A veces (1 vez cada 2-3 meses),Alergia,Clorfenamina,Antihistamínico,Información de internet/redes,Farmacia/botica,1,No,Sí,No
+37,Femenino,22,Odontología,9,Con familia,EsSalud,Sí,Rara vez (1-2 veces/año),Dolor menstrual,Ibuprofeno,AINE,Síntoma leve,Receta anterior,1,Sí,No,Sí
+38,Masculino,21,Ingeniería de Sistemas,2,Con familia,Privado,Sí,Frecuentemente (1 vez/mes),Insomnio/estrés,Melatonina,Suplemento,Síntoma leve,Farmacia/botica,2,No,No,No
+39,Masculino,24,Administración,6,Con familia,EsSalud,Sí,Rara vez (1-2 veces/año),Acidez/gastritis,Antiácido,Antiácido/IBP,Síntoma leve,Botiquín del hogar,1,No,Sí,No
+40,Femenino,18,Administración,5,Con familia,Privado,Sí,A veces (1 vez cada 2-3 meses),Dolor muscular,Diclofenaco,AINE,Recomendación del farmacéutico,Internet/redes sociales,3,No,No,No
+41,Masculino,24,Nutrición,9,Con familia,EsSalud,Sí,Frecuentemente (1 vez/mes),Acidez/gastritis,Omeprazol,Antiácido/IBP,Costo de la consulta,Recomendación de amigos,7,Sí,No,No
+42,Masculino,20,Arquitectura,4,Con familia,SIS,Sí,A veces (1 vez cada 2-3 meses),Insomnio/estrés,Melatonina,Suplemento,Experiencia previa,Recomendación de amigos,1,Sí,No,No
+43,Masculino,17,Educación,9,Con familia,EsSalud,Sí,Rara vez (1-2 veces/año),Insomnio/estrés,Infusiones/valeriana,Natural/herbal,Costo de la consulta,Recomendación de amigos,1,No,No,Sí
+44,Masculino,28,Medicina Humana,5,Solo/a o con compañeros,Ninguno,Sí,A veces (1 vez cada 2-3 meses),Dolor de estómago,Sales de rehidratación,Rehidratante,Lejanía del centro de salud,Farmacia/botica,1,No,No,No
+45,Femenino,17,Medicina Humana,5,Con familia,EsSalud,Sí,Frecuentemente (1 vez/mes),Alergia,Cetirizina,Antihistamínico,Recomendación del farmacéutico,Farmacia/botica,1,No,Sí,Sí
+46,Femenino,17,Arquitectura,5,Con familia,SIS,Sí,A veces (1 vez cada 2-3 meses),Dolor de garganta,Ibuprofeno,AINE,Recomendación del farmacéutico,Farmacia/botica,3,No,No,No
+47,Femenino,17,Educación,8,Solo/a o con compañeros,Privado,Sí,Muy frecuente (semanal),Tos,Ambroxol,Mucolítico,Información de internet/redes,Farmacia/botica,5,No,Sí,Sí
+48,Masculino,19,Arquitectura,3,Con familia,SIS,Sí,A veces (1 vez cada 2-3 meses),Diarrea,Loperamida,Antidiarreico,Costo de la consulta,Botiquín del hogar,5,No,Sí,No
+49,Femenino,17,Administración,8,Solo/a o con compañeros,SIS,Sí,Rara vez (1-2 veces/año),Dolor menstrual,Ácido mefenámico,AINE,Información de internet/redes,Farmacia/botica,2,No,No,No
+50,Masculino,20,Enfermería,8,Con familia,EsSalud,Sí,Frecuentemente (1 vez/mes),Insomnio/estrés,Clonazepam,Ansiolítico/sedante,Recomendación de familiar/amigo,Farmacia/botica,1,No,No,No
+51,Femenino,22,Odontología,10,Con familia,SIS,Sí,Muy frecuente (semanal),Resfriado/gripe,Paracetamol,Analgésico/antipirético,Recomendación del farmacéutico,Farmacia/botica,2,No,No,No
+52,Femenino,17,Arquitectura,9,Con familia,Ninguno,Sí,Muy frecuente (semanal),Resfriado/gripe,Paracetamol,Analgésico/antipirético,Información de internet/redes,Farmacia/botica,3,No,Sí,Sí
+53,Masculino,20,Derecho,10,Con familia,SIS,Sí,Rara vez (1-2 veces/año),Alergia,Cetirizina,Antihistamínico,Información de internet/redes,Botiquín del hogar,2,No,No,No
+54,Masculino,21,Ingeniería de Sistemas,4,Solo/a o con compañeros,EsSalud,Sí,Frecuentemente (1 vez/mes),Dolor muscular,Diclofenaco,AINE,Costo de la consulta,Receta anterior,1,No,Sí,Sí
+55,Femenino,19,Enfermería,7,Con familia,SIS,Sí,A veces (1 vez cada 2-3 meses),Dolor de estómago,Omeprazol,Antiácido/IBP,Costo de la consulta,Botiquín del hogar,5,No,Sí,No
+56,Femenino,21,Nutrición,2,Solo/a o con compañeros,EsSalud,Sí,Rara vez (1-2 veces/año),Alergia,Cetirizina,Antihistamínico,Síntoma leve,Receta anterior,5,Sí,No,No
+57,Femenino,24,Ingeniería de Sistemas,4,Con familia,EsSalud,No,Nunca,,,,,,,,,
+58,Masculino,23,Enfermería,9,Con familia,EsSalud,Sí,Frecuentemente (1 vez/mes),Dolor de cabeza,Paracetamol,Analgésico/antipirético,Síntoma leve,Botiquín del hogar,1,No,Sí,Sí
+59,Femenino,18,Arquitectura,3,Con familia,SIS,Sí,Rara vez (1-2 veces/año),Acidez/gastritis,Omeprazol,Antiácido/IBP,Costo de la consulta,Farmacia/botica,1,No,No,No
+60,Femenino,20,Nutrición,4,Solo/a o con compañeros,EsSalud,Sí,Frecuentemente (1 vez/mes),Tos,Ambroxol,Mucolítico,Costo de la consulta,Farmacia/botica,1,No,Sí,No
+61,Femenino,18,Nutrición,6,Con familia,Privado,No,Nunca,,,,,,,,,
+62,Femenino,22,Enfermería,7,Solo/a o con compañeros,Ninguno,Sí,Frecuentemente (1 vez/mes),Dolor muscular,Naproxeno,AINE,Costo de la consulta,Farmacia/botica,2,Sí,Sí,No
+63,Masculino,19,Odontología,3,Con familia,EsSalud,Sí,Frecuentemente (1 vez/mes),Dolor de garganta,Ibuprofeno,AINE,Síntoma leve,Botiquín del hogar,1,No,Sí,No
+64,Femenino,19,Psicología,7,Con familia,SIS,Sí,Frecuentemente (1 vez/mes),Dolor de garganta,Ibuprofeno,AINE,Lejanía del centro de salud,Farmacia/botica,1,No,Sí,No
+65,Masculino,21,Arquitectura,7,Con familia,Ninguno,Sí,Frecuentemente (1 vez/mes),Dolor de garganta,Amoxicilina,Antibiótico,Síntoma leve,Farmacia/botica,7,No,No,No
+66,Femenino,19,Administración,3,Solo/a o con compañeros,SIS,Sí,Rara vez (1-2 veces/año),Acidez/gastritis,Antiácido,Antiácido/IBP,Recomendación del farmacéutico,Farmacia/botica,2,Sí,No,No
+67,Femenino,22,Psicología,9,Con familia,Privado,Sí,Frecuentemente (1 vez/mes),Dolor de estómago,Buscapina,Antiespasmódico,Recomendación del farmacéutico,Botiquín del hogar,1,Sí,No,No
+68,Masculino,18,Medicina Humana,10,Con familia,EsSalud,Sí,Muy frecuente (semanal),Dolor de cabeza,Naproxeno,AINE,Recomendación de familiar/amigo,Internet/redes sociales,3,No,Sí,No
+69,Masculino,20,Nutrición,7,Con familia,Ninguno,Sí,A veces (1 vez cada 2-3 meses),Dolor de cabeza,Ibuprofeno,AINE,Recomendación del farmacéutico,Farmacia/botica,3,Sí,Sí,Sí
+70,Femenino,20,Educación,8,Solo/a o con compañeros,SIS,Sí,A veces (1 vez cada 2-3 meses),Acidez/gastritis,Omeprazol,Antiácido/IBP,Falta de tiempo,Receta anterior,1,No,No,No
+71,Femenino,21,Derecho,6,Con familia,SIS,Sí,Muy frecuente (semanal),Acidez/gastritis,Antiácido,Antiácido/IBP,Información de internet/redes,Botiquín del hogar,1,No,No,No
+72,Femenino,20,Odontología,6,Con familia,SIS,Sí,A veces (1 vez cada 2-3 meses),Resfriado/gripe,Paracetamol,Analgésico/antipirético,Falta de tiempo,Receta anterior,2,Sí,No,Sí
+73,Femenino,17,Enfermería,8,Con familia,EsSalud,Sí,A veces (1 vez cada 2-3 meses),Dolor de garganta,Pastillas para la garganta,Local,Recomendación del farmacéutico,Farmacia/botica,2,No,No,Sí
+74,Femenino,22,Psicología,1,Solo/a o con compañeros,EsSalud,Sí,Frecuentemente (1 vez/mes),Dolor de estómago,Omeprazol,Antiácido/IBP,Recomendación del farmacéutico,Recomendación de amigos,2,No,No,No
+75,Masculino,17,Administración,7,Solo/a o con compañeros,Ninguno,Sí,A veces (1 vez cada 2-3 meses),Dolor muscular,Diclofenaco,AINE,Recomendación del farmacéutico,Farmacia/botica,2,No,No,No
+76,Masculino,19,Ingeniería de Sistemas,4,Solo/a o con compañeros,Privado,Sí,Frecuentemente (1 vez/mes),Resfriado/gripe,Paracetamol,Analgésico/antipirético,Recomendación de familiar/amigo,Receta anterior,1,Sí,Sí,No
+77,Masculino,19,Enfermería,6,Con familia,EsSalud,Sí,Frecuentemente (1 vez/mes),Diarrea,Sales de rehidratación,Rehidratante,Lejanía del centro de salud,Internet/redes sociales,7,No,No,No
+78,Femenino,22,Medicina Humana,6,Con familia,EsSalud,Sí,A veces (1 vez cada 2-3 meses),Alergia,Loratadina,Antihistamínico,Recomendación del farmacéutico,Farmacia/botica,2,Sí,Sí,No
+79,Masculino,22,Ingeniería de Sistemas,7,Con familia,Ninguno,Sí,Frecuentemente (1 vez/mes),Dolor de cabeza,Paracetamol,Analgésico/antipirético,Síntoma leve,Farmacia/botica,1,No,No,No
+80,Femenino,22,Enfermería,10,Con familia,EsSalud,Sí,Rara vez (1-2 veces/año),Resfriado/gripe,Paracetamol,Analgésico/antipirético,Recomendación del farmacéutico,Farmacia/botica,2,No,Sí,No
+81,Masculino,23,Medicina Humana,3,Con familia,Privado,Sí,Frecuentemente (1 vez/mes),Dolor de estómago,Buscapina,Antiespasmódico,Lejanía del centro de salud,Botiquín del hogar,3,No,No,No
+82,Femenino,18,Nutrición,3,Con familia,Privado,Sí,Rara vez (1-2 veces/año),Dolor muscular,Diclofenaco,AINE,Información de internet/redes,Farmacia/botica,2,No,Sí,No
+83,Masculino,19,Odontología,9,Con familia,SIS,Sí,Rara vez (1-2 veces/año),Dolor de estómago,Buscapina,Antiespasmódico,Falta de tiempo,Farmacia/botica,1,No,No,No
+84,Femenino,21,Arquitectura,2,Con familia,SIS,Sí,A veces (1 vez cada 2-3 meses),Dolor de garganta,Ibuprofeno,AINE,Falta de tiempo,Internet/redes sociales,1,No,No,No
+85,Masculino,21,Ingeniería de Sistemas,2,Con familia,EsSalud,Sí,A veces (1 vez cada 2-3 meses),Dolor de cabeza,Paracetamol,Analgésico/antipirético,Costo de la consulta,Receta anterior,2,Sí,No,No
+86,Femenino,22,Nutrición,1,Solo/a o con compañeros,EsSalud,Sí,Muy frecuente (semanal),Dolor de estómago,Buscapina,Antiespasmódico,Síntoma leve,Receta anterior,1,No,No,No
+87,Masculino,21,Educación,2,Con familia,SIS,Sí,Rara vez (1-2 veces/año),Dolor de cabeza,Naproxeno,AINE,Recomendación de familiar/amigo,Recomendación de amigos,1,No,Sí,No
+88,Femenino,22,Administración,4,Con familia,Privado,Sí,Rara vez (1-2 veces/año),Alergia,Clorfenamina,Antihistamínico,Recomendación del farmacéutico,Botiquín del hogar,2,No,Sí,No
+89,Femenino,17,Educación,1,Con familia,EsSalud,Sí,A veces (1 vez cada 2-3 meses),Insomnio/estrés,Clonazepam,Ansiolítico/sedante,Lejanía del centro de salud,Recomendación de amigos,2,No,No,No
+90,Masculino,21,Educación,8,Solo/a o con compañeros,SIS,Sí,Frecuentemente (1 vez/mes),Alergia,Loratadina,Antihistamínico,Información de internet/redes,Farmacia/botica,3,No,Sí,Sí
+91,Femenino,17,Ingeniería de Sistemas,4,Con familia,Privado,Sí,Rara vez (1-2 veces/año),Insomnio/estrés,Melatonina,Suplemento,Costo de la consulta,Farmacia/botica,3,No,No,No
+92,Femenino,22,Ingeniería de Sistemas,7,Con familia,Privado,Sí,A veces (1 vez cada 2-3 meses),Dolor menstrual,Ibuprofeno,AINE,Recomendación del farmacéutico,Internet/redes sociales,5,No,No,No
+93,Masculino,17,Derecho,6,Con familia,Ninguno,Sí,Frecuentemente (1 vez/mes),Resfriado/gripe,Paracetamol,Analgésico/antipirético,Costo de la consulta,Farmacia/botica,3,Sí,No,No
+94,Femenino,21,Ingeniería de Sistemas,5,Solo/a o con compañeros,EsSalud,Sí,A veces (1 vez cada 2-3 meses),Alergia,Loratadina,Antihistamínico,Falta de tiempo,Recomendación de amigos,5,No,No,No
+95,Femenino,20,Medicina Humana,9,Solo/a o con compañeros,SIS,Sí,A veces (1 vez cada 2-3 meses),Dolor muscular,Ibuprofeno,AINE,Experiencia previa,Farmacia/botica,2,No,Sí,Sí
+96,Masculino,19,Odontología,5,Con familia,EsSalud,Sí,Frecuentemente (1 vez/mes),Dolor de garganta,Amoxicilina,Antibiótico,Costo de la consulta,Farmacia/botica,1,No,Sí,Sí
+97,Femenino,21,Nutrición,1,Con familia,Ninguno,Sí,Muy frecuente (semanal),Dolor de cabeza,Ibuprofeno,AINE,Costo de la consulta,Farmacia/botica,2,No,No,Sí
+98,Masculino,17,Derecho,10,Con familia,SIS,Sí,Rara vez (1-2 veces/año),Acidez/gastritis,Omeprazol,Antiácido/IBP,Experiencia previa,Farmacia/botica,2,No,Sí,No
+99,Masculino,26,Educación,2,Solo/a o con compañeros,EsSalud,Sí,Rara vez (1-2 veces/año),Dolor de garganta,Ibuprofeno,AINE,Costo de la consulta,Farmacia/botica,2,Sí,Sí,No
+100,Masculino,17,Medicina Humana,1,Con familia,EsSalud,Sí,Frecuentemente (1 vez/mes),Dolor de garganta,Pastillas para la garganta,Local,Información de internet/redes,Farmacia/botica,5,No,No,No
+101,Femenino,23,Medicina Humana,9,Solo/a o con compañeros,Privado,Sí,Frecuentemente (1 vez/mes),Alergia,Loratadina,Antihistamínico,Lejanía del centro de salud,Recomendación de amigos,2,No,No,Sí
+102,Masculino,20,Nutrición,2,Solo/a o con compañeros,Ninguno,Sí,A veces (1 vez cada 2-3 meses),Dolor de cabeza,Ibuprofeno,AINE,Información de internet/redes,Botiquín del hogar,1,No,Sí,No
+103,Femenino,17,Arquitectura,2,Solo/a o con compañeros,Ninguno,Sí,Muy frecuente (semanal),Tos,Jarabe para la tos,Antitusivo,Lejanía del centro de salud,Farmacia/botica,2,No,Sí,No
+104,Femenino,18,Administración,2,Con familia,EsSalud,Sí,Frecuentemente (1 vez/mes),Resfriado/gripe,Vitamina C,Suplemento,Lejanía del centro de salud,Botiquín del hogar,1,No,Sí,Sí
+105,Femenino,24,Psicología,7,Con familia,Privado,Sí,Frecuentemente (1 vez/mes),Diarrea,Loperamida,Antidiarreico,Costo de la consulta,Botiquín del hogar,1,No,No,No
+106,Masculino,20,Medicina Humana,9,Solo/a o con compañeros,Privado,Sí,Rara vez (1-2 veces/año),Dolor de estómago,Buscapina,Antiespasmódico,Costo de la consulta,Farmacia/botica,1,No,No,No
+107,Masculino,26,Arquitectura,6,Con familia,SIS,Sí,Muy frecuente (semanal),Dolor de garganta,Ibuprofeno,AINE,Información de internet/redes,Farmacia/botica,1,No,No,Sí
+108,Femenino,21,Derecho,3,Con familia,SIS,Sí,Frecuentemente (1 vez/mes),Diarrea,Sales de rehidratación,Rehidratante,Experiencia previa,Receta anterior,2,Sí,No,No
+109,Femenino,24,Enfermería,10,Con familia,SIS,Sí,Rara vez (1-2 veces/año),Insomnio/estrés,Clonazepam,Ansiolítico/sedante,Recomendación del farmacéutico,Farmacia/botica,1,No,Sí,No
+110,Masculino,21,Arquitectura,7,Con familia,EsSalud,Sí,A veces (1 vez cada 2-3 meses),Resfriado/gripe,Paracetamol,Analgésico/antipirético,Recomendación del farmacéutico,Internet/redes sociales,5,No,Sí,No
+111,Femenino,24,Medicina Humana,7,Con familia,Ninguno,Sí,Frecuentemente (1 vez/mes),Dolor de garganta,Amoxicilina,Antibiótico,Información de internet/redes,Farmacia/botica,2,No,No,Sí
+112,Femenino,22,Administración,2,Con familia,EsSalud,No,Nunca,,,,,,,,,
+113,Masculino,17,Medicina Humana,2,Con familia,SIS,Sí,A veces (1 vez cada 2-3 meses),Dolor de cabeza,Paracetamol,Analgésico/antipirético,Síntoma leve,Farmacia/botica,1,No,Sí,Sí
+114,Femenino,17,Enfermería,2,Con familia,Ninguno,Sí,Frecuentemente (1 vez/mes),Dolor de estómago,Omeprazol,Antiácido/IBP,Experiencia previa,Farmacia/botica,2,Sí,Sí,Sí
+115,Femenino,20,Derecho,6,Solo/a o con compañeros,Privado,Sí,Muy frecuente (semanal),Resfriado/gripe,Paracetamol,Analgésico/antipirético,Experiencia previa,Recomendación de amigos,3,Sí,No,Sí
+116,Masculino,20,Nutrición,8,Con familia,SIS,Sí,Frecuentemente (1 vez/mes),Acidez/gastritis,Omeprazol,Antiácido/IBP,Costo de la consulta,Farmacia/botica,1,No,Sí,Sí
+117,Femenino,19,Enfermería,3,Con familia,Ninguno,Sí,Frecuentemente (1 vez/mes),Alergia,Loratadina,Antihistamínico,Información de internet/redes,Farmacia/botica,1,No,No,No
+118,Femenino,21,Derecho,7,Solo/a o con compañeros,Privado,Sí,A veces (1 vez cada 2-3 meses),Dolor de estómago,Omeprazol,Antiácido/IBP,Lejanía del centro de salud,Receta anterior,1,No,Sí,Sí
+119,Femenino,21,Arquitectura,3,Con familia,Privado,Sí,A veces (1 vez cada 2-3 meses),Dolor de cabeza,Ibuprofeno,AINE,Recomendación del farmacéutico,Farmacia/botica,1,No,Sí,No
+120,Masculino,23,Odontología,3,Con familia,EsSalud,Sí,A veces (1 vez cada 2-3 meses),Resfriado/gripe,Antigripal combinado,Antigripal,Recomendación del farmacéutico,Receta anterior,5,No,Sí,No
+121,Femenino,24,Nutrición,1,Con familia,EsSalud,Sí,Rara vez (1-2 veces/año),Dolor menstrual,Naproxeno,AINE,Costo de la consulta,Internet/redes sociales,1,No,No,No
+122,Femenino,23,Arquitectura,8,Con familia,SIS,Sí,Frecuentemente (1 vez/mes),Insomnio/estrés,Infusiones/valeriana,Natural/herbal,Información de internet/redes,Farmacia/botica,1,No,No,Sí
+123,Masculino,21,Enfermería,7,Solo/a o con compañeros,SIS,Sí,Frecuentemente (1 vez/mes),Dolor de estómago,Buscapina,Antiespasmódico,Información de internet/redes,Botiquín del hogar,1,No,No,Sí
+124,Masculino,20,Derecho,2,Solo/a o con compañeros,Privado,Sí,A veces (1 vez cada 2-3 meses),Diarrea,Loperamida,Antidiarreico,Costo de la consulta,Botiquín del hogar,1,No,No,No
+125,Femenino,20,Derecho,5,Con familia,EsSalud,Sí,Frecuentemente (1 vez/mes),Tos,Jarabe para la tos,Antitusivo,Costo de la consulta,Botiquín del hogar,5,No,No,No
+126,Masculino,24,Derecho,3,Con familia,Privado,Sí,Frecuentemente (1 vez/mes),Insomnio/estrés,Melatonina,Suplemento,Costo de la consulta,Receta anterior,1,No,Sí,Sí
+127,Masculino,22,Odontología,2,Con familia,SIS,Sí,Muy frecuente (semanal),Resfriado/gripe,Antigripal combinado,Antigripal,Lejanía del centro de salud,Farmacia/botica,1,No,Sí,No
+128,Femenino,23,Arquitectura,9,Con familia,SIS,Sí,Frecuentemente (1 vez/mes),Dolor menstrual,Ibuprofeno,AINE,Costo de la consulta,Farmacia/botica,3,No,No,Sí
+129,Femenino,21,Administración,10,Solo/a o con compañeros,SIS,No,Nunca,,,,,,,,,
+130,Masculino,20,Educación,6,Solo/a o con compañeros,EsSalud,Sí,A veces (1 vez cada 2-3 meses),Dolor de cabeza,Paracetamol,Analgésico/antipirético,Recomendación de familiar/amigo,Recomendación de amigos,1,Sí,No,No
+131,Femenino,21,Administración,7,Con familia,Privado,No,Nunca,,,,,,,,,
+132,Masculino,20,Derecho,8,Con familia,Ninguno,Sí,Frecuentemente (1 vez/mes),Tos,Ambroxol,Mucolítico,Recomendación del farmacéutico,Farmacia/botica,7,No,Sí,No
+133,Masculino,18,Ingeniería de Sistemas,5,Con familia,SIS,Sí,Rara vez (1-2 veces/año),Acidez/gastritis,Ranitidina,Antiácido/IBP,Lejanía del centro de salud,Recomendación de amigos,1,No,Sí,Sí
+134,Masculino,25,Administración,5,Con familia,Privado,Sí,Frecuentemente (1 vez/mes),Dolor muscular,Naproxeno,AINE,Costo de la consulta,Receta anterior,3,No,No,No
+135,Masculino,20,Derecho,2,Solo/a o con compañeros,SIS,Sí,A veces (1 vez cada 2-3 meses),Dolor de cabeza,Paracetamol,Analgésico/antipirético,Recomendación del farmacéutico,Botiquín del hogar,3,No,No,Sí
+136,Femenino,24,Ingeniería de Sistemas,3,Con familia,EsSalud,Sí,Muy frecuente (semanal),Insomnio/estrés,Melatonina,Suplemento,Recomendación de familiar/amigo,Receta anterior,2,No,Sí,No
+137,Femenino,17,Psicología,6,Con familia,SIS,Sí,Muy frecuente (semanal),Diarrea,Loperamida,Antidiarreico,Recomendación del farmacéutico,Recomendación de amigos,1,No,Sí,Sí
+138,Femenino,22,Administración,1,Con familia,Privado,Sí,Rara vez (1-2 veces/año),Tos,Jarabe para la tos,Antitusivo,Falta de tiempo,Botiquín del hogar,2,No,No,No
+139,Femenino,20,Odontología,5,Con familia,EsSalud,Sí,A veces (1 vez cada 2-3 meses),Insomnio/estrés,Melatonina,Suplemento,Recomendación del farmacéutico,Botiquín del hogar,1,No,No,No
+140,Femenino,24,Nutrición,7,Solo/a o con compañeros,Ninguno,Sí,A veces (1 vez cada 2-3 meses),Tos,Jarabe para la tos,Antitusivo,Recomendación del farmacéutico,Botiquín del hogar,1,Sí,Sí,Sí
+141,Masculino,19,Ingeniería de Sistemas,7,Solo/a o con compañeros,SIS,Sí,Rara vez (1-2 veces/año),Alergia,Clorfenamina,Antihistamínico,Lejanía del centro de salud,Farmacia/botica,2,Sí,Sí,No
+142,Masculino,17,Educación,5,Con familia,Ninguno,Sí,Muy frecuente (semanal),Dolor de cabeza,Paracetamol,Analgésico/antipirético,Recomendación de familiar/amigo,Botiquín del hogar,1,Sí,No,Sí
+143,Femenino,18,Arquitectura,8,Con familia,Privado,Sí,A veces (1 vez cada 2-3 meses),Insomnio/estrés,Melatonina,Suplemento,Recomendación de familiar/amigo,Botiquín del hogar,2,No,No,No
+144,Femenino,23,Administración,6,Con familia,EsSalud,No,Nunca,,,,,,,,,
+145,Femenino,23,Nutrición,4,Solo/a o con compañeros,Privado,Sí,Frecuentemente (1 vez/mes),Tos,Miel con limón,Natural/herbal,Recomendación del farmacéutico,Farmacia/botica,2,No,No,Sí
+146,Femenino,20,Psicología,5,Solo/a o con compañeros,Ninguno,Sí,A veces (1 vez cada 2-3 meses),Alergia,Loratadina,Antihistamínico,Experiencia previa,Farmacia/botica,1,No,Sí,Sí
+147,Femenino,21,Medicina Humana,4,Solo/a o con compañeros,EsSalud,Sí,Rara vez (1-2 veces/año),Insomnio/estrés,Melatonina,Suplemento,Información de internet/redes,Farmacia/botica,7,No,No,No
+148,Masculino,22,Medicina Humana,2,Solo/a o con compañeros,Ninguno,Sí,Frecuentemente (1 vez/mes),Dolor muscular,Diclofenaco,AINE,Experiencia previa,Recomendación de amigos,7,No,Sí,No
+149,Masculino,20,Ingeniería de Sistemas,4,Con familia,SIS,Sí,A veces (1 vez cada 2-3 meses),Dolor de cabeza,Paracetamol,Analgésico/antipirético,Información de internet/redes,Farmacia/botica,2,No,No,No
+150,Femenino,25,Ingeniería de Sistemas,8,Con familia,SIS,Sí,Rara vez (1-2 veces/año),Dolor de estómago,Buscapina,Antiespasmódico,Información de internet/redes,Farmacia/botica,1,No,Sí,No
+151,Masculino,19,Arquitectura,7,Con familia,EsSalud,Sí,A veces (1 vez cada 2-3 meses),Dolor de cabeza,Ibuprofeno,AINE,Recomendación de familiar/amigo,Internet/redes sociales,1,No,No,No
+152,Masculino,25,Nutrición,2,Con familia,Privado,Sí,Muy frecuente (semanal),Alergia,Loratadina,Antihistamínico,Recomendación de familiar/amigo,Farmacia/botica,3,Sí,Sí,Sí
+153,Masculino,22,Psicología,1,Solo/a o con compañeros,Privado,Sí,Frecuentemente (1 vez/mes),Diarrea,Loperamida,Antidiarreico,Falta de tiempo,Farmacia/botica,2,No,No,Sí
+154,Masculino,21,Arquitectura,6,Con familia,EsSalud,Sí,Muy frecuente (semanal),Dolor muscular,Ibuprofeno,AINE,Costo de la consulta,Farmacia/botica,1,Sí,Sí,No
+155,Masculino,18,Educación,1,Con familia,SIS,Sí,Frecuentemente (1 vez/mes),Insomnio/estrés,Melatonina,Suplemento,Síntoma leve,Receta anterior,2,No,Sí,No
+156,Masculino,23,Administración,8,Solo/a o con compañeros,Privado,Sí,Rara vez (1-2 veces/año),Dolor de estómago,Buscapina,Antiespasmódico,Experiencia previa,Farmacia/botica,3,No,No,Sí
+157,Masculino,17,Derecho,4,Con familia,SIS,No,Nunca,,,,,,,,,
+158,Masculino,20,Arquitectura,1,Solo/a o con compañeros,SIS,Sí,Frecuentemente (1 vez/mes),Resfriado/gripe,Antigripal combinado,Antigripal,Lejanía del centro de salud,Farmacia/botica,5,No,No,No
+159,Femenino,20,Enfermería,10,Solo/a o con compañeros,EsSalud,Sí,Muy frecuente (semanal),Acidez/gastritis,Antiácido,Antiácido/IBP,Experiencia previa,Recomendación de amigos,5,No,No,No
+160,Femenino,24,Derecho,7,Con familia,SIS,Sí,A veces (1 vez cada 2-3 meses),Dolor menstrual,Ibuprofeno,AINE,Experiencia previa,Farmacia/botica,1,Sí,No,No
+161,Femenino,19,Enfermería,9,Con familia,Privado,Sí,Frecuentemente (1 vez/mes),Diarrea,Loperamida,Antidiarreico,Lejanía del centro de salud,Farmacia/botica,3,No,No,No
+162,Femenino,22,Derecho,8,Con familia,Privado,Sí,Rara vez (1-2 veces/año),Insomnio/estrés,Melatonina,Suplemento,Síntoma leve,Botiquín del hogar,7,No,Sí,No
+163,Masculino,19,Derecho,7,Con familia,Privado,Sí,A veces (1 vez cada 2-3 meses),Dolor de garganta,Ibuprofeno,AINE,Falta de tiempo,Farmacia/botica,2,No,No,Sí
+164,Masculino,23,Enfermería,6,Con familia,SIS,Sí,Muy frecuente (semanal),Acidez/gastritis,Omeprazol,Antiácido/IBP,Información de internet/redes,Recomendación de amigos,1,Sí,Sí,No
+165,Femenino,19,Nutrición,9,Solo/a o con compañeros,EsSalud,Sí,Frecuentemente (1 vez/mes),Dolor menstrual,Ibuprofeno,AINE,Costo de la consulta,Botiquín del hogar,3,Sí,Sí,Sí
+166,Femenino,17,Enfermería,8,Con familia,SIS,Sí,Muy frecuente (semanal),Diarrea,Loperamida,Antidiarreico,Recomendación del farmacéutico,Botiquín del hogar,5,Sí,Sí,Sí
+167,Femenino,18,Odontología,7,Con familia,Privado,Sí,Muy frecuente (semanal),Alergia,Cetirizina,Antihistamínico,Recomendación del farmacéutico,Recomendación de amigos,1,No,Sí,No
+168,Masculino,21,Arquitectura,7,Solo/a o con compañeros,EsSalud,Sí,Rara vez (1-2 veces/año),Tos,Jarabe para la tos,Antitusivo,Información de internet/redes,Farmacia/botica,3,No,Sí,Sí
+169,Femenino,22,Odontología,5,Solo/a o con compañeros,Privado,Sí,A veces (1 vez cada 2-3 meses),Tos,Jarabe para la tos,Antitusivo,Experiencia previa,Farmacia/botica,3,No,Sí,No
+170,Femenino,24,Nutrición,4,Con familia,EsSalud,Sí,A veces (1 vez cada 2-3 meses),Dolor de cabeza,Paracetamol,Analgésico/antipirético,Síntoma leve,Botiquín del hogar,5,No,Sí,Sí
+171,Femenino,19,Odontología,9,Solo/a o con compañeros,SIS,Sí,Frecuentemente (1 vez/mes),Tos,Jarabe para la tos,Antitusivo,Falta de tiempo,Farmacia/botica,2,No,Sí,Sí
+172,Masculino,18,Odontología,3,Con familia,EsSalud,Sí,Frecuentemente (1 vez/mes),Tos,Jarabe para la tos,Antitusivo,Falta de tiempo,Farmacia/botica,3,No,Sí,Sí
+173,Masculino,23,Psicología,7,Con familia,SIS,Sí,Frecuentemente (1 vez/mes),Dolor de cabeza,Paracetamol,Analgésico/antipirético,Recomendación del farmacéutico,Farmacia/botica,2,No,No,No
+174,Femenino,23,Derecho,2,Con familia,EsSalud,Sí,Frecuentemente (1 vez/mes),Dolor muscular,Diclofenaco,AINE,Recomendación de familiar/amigo,Receta anterior,1,No,Sí,No
+175,Masculino,17,Odontología,5,Con familia,Ninguno,Sí,Rara vez (1-2 veces/año),Acidez/gastritis,Antiácido,Antiácido/IBP,Síntoma leve,Farmacia/botica,2,Sí,No,No
+176,Masculino,18,Nutrición,1,Con familia,EsSalud,Sí,A veces (1 vez cada 2-3 meses),Dolor muscular,Diclofenaco,AINE,Lejanía del centro de salud,Receta anterior,1,No,No,No
+177,Masculino,19,Administración,3,Con familia,EsSalud,Sí,A veces (1 vez cada 2-3 meses),Dolor de cabeza,Paracetamol,Analgésico/antipirético,Recomendación del farmacéutico,Farmacia/botica,1,No,No,Sí
+178,Femenino,27,Odontología,7,Solo/a o con compañeros,Privado,Sí,Frecuentemente (1 vez/mes),Dolor de cabeza,Paracetamol,Analgésico/antipirético,Información de internet/redes,Botiquín del hogar,2,No,No,Sí
+179,Femenino,22,Enfermería,8,Solo/a o con compañeros,SIS,Sí,Frecuentemente (1 vez/mes),Insomnio/estrés,Infusiones/valeriana,Natural/herbal,Recomendación de familiar/amigo,Farmacia/botica,1,No,Sí,No
+180,Masculino,24,Ingeniería de Sistemas,6,Con familia,SIS,Sí,Frecuentemente (1 vez/mes),Dolor de cabeza,Ibuprofeno,AINE,Experiencia previa,Recomendación de amigos,1,Sí,Sí,No
+181,Femenino,20,Odontología,3,Solo/a o con compañeros,EsSalud,Sí,Frecuentemente (1 vez/mes),Dolor muscular,Naproxeno,AINE,Lejanía del centro de salud,Farmacia/botica,5,No,No,No
+182,Femenino,24,Medicina Humana,5,Con familia,SIS,Sí,Muy frecuente (semanal),Resfriado/gripe,Paracetamol,Analgésico/antipirético,Información de internet/redes,Farmacia/botica,1,No,Sí,No
+183,Femenino,17,Odontología,6,Con familia,EsSalud,Sí,Frecuentemente (1 vez/mes),Dolor de garganta,Ibuprofeno,AINE,Falta de tiempo,Farmacia/botica,1,No,Sí,Sí
+184,Masculino,17,Derecho,1,Con familia,Privado,Sí,Muy frecuente (semanal),Alergia,Clorfenamina,Antihistamínico,Información de internet/redes,Farmacia/botica,5,No,Sí,No
+185,Masculino,19,Psicología,1,Solo/a o con compañeros,EsSalud,Sí,Frecuentemente (1 vez/mes),Dolor de cabeza,Naproxeno,AINE,Falta de tiempo,Farmacia/botica,2,No,No,No
+186,Femenino,17,Odontología,7,Solo/a o con compañeros,SIS,Sí,Muy frecuente (semanal),Resfriado/gripe,Paracetamol,Analgésico/antipirético,Síntoma leve,Botiquín del hogar,1,No,Sí,Sí
+187,Femenino,19,Derecho,3,Con familia,EsSalud,Sí,Frecuentemente (1 vez/mes),Alergia,Cetirizina,Antihistamínico,Síntoma leve,Farmacia/botica,2,No,Sí,No
+188,Femenino,23,Psicología,5,Con familia,SIS,Sí,Frecuentemente (1 vez/mes),Dolor de garganta,Ibuprofeno,AINE,Recomendación del farmacéutico,Botiquín del hogar,3,No,Sí,No
+189,Femenino,19,Nutrición,4,Con familia,EsSalud,Sí,A veces (1 vez cada 2-3 meses),Dolor menstrual,Ibuprofeno,AINE,Costo de la consulta,Botiquín del hogar,1,Sí,Sí,Sí
+190,Masculino,18,Ingeniería de Sistemas,5,Con familia,SIS,Sí,A veces (1 vez cada 2-3 meses),Dolor de garganta,Amoxicilina,Antibiótico,Lejanía del centro de salud,Receta anterior,3,No,Sí,No
+191,Masculino,21,Administración,8,Solo/a o con compañeros,EsSalud,Sí,Frecuentemente (1 vez/mes),Diarrea,Loperamida,Antidiarreico,Lejanía del centro de salud,Farmacia/botica,2,No,Sí,Sí
+192,Masculino,25,Enfermería,2,Con familia,EsSalud,Sí,Rara vez (1-2 veces/año),Tos,Jarabe para la tos,Antitusivo,Síntoma leve,Farmacia/botica,1,No,Sí,No
+193,Masculino,24,Enfermería,2,Solo/a o con compañeros,Ninguno,Sí,Frecuentemente (1 vez/mes),Dolor de estómago,Buscapina,Antiespasmódico,Recomendación de familiar/amigo,Botiquín del hogar,2,No,No,Sí
+194,Masculino,24,Arquitectura,9,Con familia,Ninguno,Sí,Muy frecuente (semanal),Dolor de estómago,Buscapina,Antiespasmódico,Recomendación de familiar/amigo,Receta anterior,1,No,Sí,Sí
+195,Femenino,22,Ingeniería de Sistemas,10,Solo/a o con compañeros,Privado,No,Nunca,,,,,,,,,
+196,Masculino,18,Medicina Humana,5,Solo/a o con compañeros,EsSalud,Sí,Muy frecuente (semanal),Dolor de cabeza,Paracetamol,Analgésico/antipirético,Experiencia previa,Farmacia/botica,3,No,Sí,No
+197,Femenino,21,Ingeniería de Sistemas,7,Con familia,SIS,Sí,Muy frecuente (semanal),Dolor de estómago,Buscapina,Antiespasmódico,Información de internet/redes,Farmacia/botica,1,No,No,No
+198,Femenino,21,Derecho,4,Con familia,EsSalud,Sí,Muy frecuente (semanal),Dolor de cabeza,Paracetamol,Analgésico/antipirético,Falta de tiempo,Farmacia/botica,5,No,Sí,No
+199,Femenino,20,Enfermería,6,Solo/a o con compañeros,EsSalud,Sí,Muy frecuente (semanal),Dolor de garganta,Ibuprofeno,AINE,Información de internet/redes,Farmacia/botica,2,No,Sí,No
+200,Femenino,20,Arquitectura,10,Con familia,Ninguno,No,Nunca,,,,,,,,,
